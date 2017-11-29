@@ -1,1 +1,0 @@
-VIPPS SDK Documentation
