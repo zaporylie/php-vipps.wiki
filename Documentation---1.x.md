@@ -29,8 +29,10 @@ In following examples `$app` is an instance of `\zaporylie\Vipps\Vipps`.
 
 ```php
 // Get payment API - pass product's subcription key obtainted from Developer Portal.
-$payment = $app->payments('xxxxxxxx');
+// @see \zaporylie\Vipps\Vipps::payment()
+$payment = $app->payment('<subscription_key>', '<merchant_serial_number>');
 // Initiate new payment.
+// @see \zaporylie\Vipps\Api\Payment::initiatePayment()
 $payment_details = $payment->initiatePayment('<unique-order-id>', '<vipps-user-mobile-phone-number>', '<amount-in-ore>', '<payment-description>', '<callback-url>');
 ```
 
@@ -51,11 +53,11 @@ If API throws an error, `\zaporylie\Vipps\Exceptions\VippsException` is thrown.
 
 ```php
 // Get payment API.
-$payment = $app->payment('xxxxxxxx');
+$payment = $app->payment('<subscription_key>', '<merchant_serial_number>');
 // Get order status (basic informations about payment).
-$status = $payment->getStatus('order_id');
+$status = $payment->getStatus('<order_id>');
 // Get transaction details including capture/refund history.
-$details = $payment->getDetails('order_id);
+$details = $payment->getDetails('<order_id>');
 ```
 
 ### Using production server
