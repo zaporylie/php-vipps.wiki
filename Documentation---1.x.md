@@ -25,6 +25,15 @@ $app = new \zaporylie\Vipps\Vipps($client);
 
 In following examples `$app` is an instance of `\zaporylie\Vipps\Vipps`.
 
+### Authorization
+
+```php
+$auth = $app->authorization('<access_subscription_key>');
+$auth->getToken('<client_secret>');
+```
+
+By default Token will be stored in-memory storage. You can modify default behaviour by providing custom TokenStorage which implements `TokenStorageInterface` to `\zaporylie\Vipps\Client()`.
+
 ### Initiate Payment
 
 ```php
